@@ -1,0 +1,53 @@
+{
+  "name": "explainer-video-timeline",
+  "version": "0.1.0",
+  "description": "Absolute-frame timeline toolkit for data explainer videos. Scenes and segments share one contiguous layer; events may overlap and span segments.",
+  "type": "module",
+  "author": "Chen yu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qq66515149-boop/explainer-video-timeline.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qq66515149-boop/explainer-video-timeline/issues"
+  },
+  "homepage": "https://github.com/qq66515149-boop/explainer-video-timeline#readme",
+  "keywords": [
+    "timeline",
+    "explainer-video",
+    "video",
+    "frames",
+    "animation"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "example:preview": "tsx examples/data-explainer/preview-server.ts",
+    "example:stills": "tsx examples/data-explainer/export-stills.ts",
+    "check": "npm run typecheck && npm test && npm run build && npm run example:stills"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
